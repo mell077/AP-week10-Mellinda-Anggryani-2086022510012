@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Daftar Buku</title>
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<h2>Daftar Buku</h2>
+
+<table border="1">
+    <tr>
+        <th>No</th>
+        <th>Judul</th>
+        <th>Author</th>
+        <th>Aksi</th>
+    </tr>
+
+    <tr th:each="book, stat : ${books}">
+        <td th:text="${stat.index}"></td>
+        <td th:text="${book.name}"></td>
+        <td th:text="${book.author}"></td>
+        <td>
+            <a th:href="@{/book/{id}(id=${stat.index})}">
+                <button>Detail</button>
+            </a>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<img src="https://cdn-icons-png.flaticon.com/512/29/29302.png" width="100">
+
+</body>
+</html>
